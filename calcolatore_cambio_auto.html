@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto costa passare a ibrida o elettrica? Calcolo su 10 anni</title>
+<style>
+:root{--bg:#eef1ee;--card:#fff;--ink:#16221f;--mut:#5d6b66;--line:#d3dad6;--a:#b8741a;--b:#2f6f8f;--c:#2a8a4f;--r:10px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101715;--card:#18221f;--ink:#e8efec;--mut:#92a29c;--line:#2c3b36;--a:#e0a04a;--b:#6fb2d2;--c:#5fc58a}}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:0 0 env(safe-area-inset-bottom,0)}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
+h1{font:700 clamp(26px,5vw,40px)/1.15 Georgia,"Iowan Old Style",serif;margin:0 0 6px;letter-spacing:-.01em}
+h2{font:700 20px Georgia,serif;margin:0 0 12px}
+.lead{color:var(--mut);margin:0 0 24px;max-width:62ch}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:18px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.col{border-top:4px solid var(--k);padding-top:10px}
+.col h3{margin:0 0 8px;font-size:16px;color:var(--k)}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 2px}
+input,select{width:100%;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--b);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td input{width:86px;padding:4px 6px;text-align:right}
+tfoot td{font-weight:700;border-top:2px solid var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
+.tools div{flex:1 1 120px}
+button{font:inherit;padding:8px 14px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.res div{border-left:4px solid var(--k);padding-left:12px}
+.big{font:700 clamp(24px,4vw,32px) Georgia,serif;color:var(--k)}
+.sm{font-size:13px;color:var(--mut)}
+.hl{margin-top:14px;padding:12px;background:var(--bg);border-radius:6px}
+.hl b{display:block}
+svg{width:100%;height:auto;display:block}
+.note{font-size:13px;color:var(--mut)}
+@media(max-width:720px){.cols,.res{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Passare a ibrida o elettrica: quanto costa davvero?</h1>
+<p class="lead">Confronta su 10 anni la tua auto a benzina o diesel con un'ibrida e un'elettrica: carburante, bollo (attuale e previsto), manutenzione e costo netto del passaggio. Tutti i valori sono modificabili e restano sul tuo dispositivo.</p>
+
+<section>
+<h2>Dati di partenza</h2>
+<div class="row2" style="max-width:420px">
+<div><label for="km">Km percorsi all'anno</label><input id="km" type="number" value="12000" min="0"></div>
+<div><label for="fuel0">Auto attuale</label><select id="fuel0"><option value="b">Benzina</option><option value="d">Diesel</option></select></div>
+</div>
+<div class="cols" style="margin-top:12px">
+<div class="col" style="--k:var(--a)"><h3>Auto attuale (la tieni)</h3>
+<label>Consumo (l/100 km)</label><input id="c0" type="number" step="0.1" value="7">
+<label>Bollo attuale (€/anno)</label><input id="b0" type="number" value="250">
+<div class="row2"><div><label>Bollo previsto (€/anno)</label><input id="p0" type="number" value="250"></div><div><label>Dall'anno</label><input id="y0" type="number" min="1" max="10" value="3"></div></div>
+<label>Manutenzione + assicurazione (€/anno)</label><input id="m0" type="number" value="1400">
+<label>Valore di vendita oggi (€)</label><input id="s0" type="number" value="8000">
+<label>Valore tra 10 anni se la tieni (€)</label><input id="r0" type="number" value="1000">
+</div>
+<div class="col" style="--k:var(--b)"><h3>Ibrida</h3>
+<label>Prezzo di acquisto (€)</label><input id="a1" type="number" value="26000">
+<label>Incentivi / sconti (€)</label><input id="i1" type="number" value="0">
+<label>Costo di installazione (€)</label><input id="n1" type="number" value="0">
+<label>Consumo (l/100 km)</label><input id="c1" type="number" step="0.1" value="4.8">
+<label>Bollo attuale (€/anno)</label><input id="b1" type="number" value="180">
+<div class="row2"><div><label>Bollo previsto (€/anno)</label><input id="p1" type="number" value="180"></div><div><label>Dall'anno</label><input id="y1" type="number" min="1" max="10" value="3"></div></div>
+<label>Manutenzione + assicurazione (€/anno)</label><input id="m1" type="number" value="1300">
+<label>Valore residuo a 10 anni (€)</label><input id="r1" type="number" value="6000">
+</div>
+<div class="col" style="--k:var(--c)"><h3>Elettrica</h3>
+<label>Prezzo di acquisto (€)</label><input id="a2" type="number" value="34000">
+<label>Incentivi / sconti (€)</label><input id="i2" type="number" value="0">
+<label>Costo di installazione, es. wallbox (€)</label><input id="n2" type="number" value="1500">
+<label>Consumo (kWh/100 km)</label><input id="c2" type="number" step="0.1" value="16">
+<label>Bollo attuale (€/anno)</label><input id="b2" type="number" value="0">
+<div class="row2"><div><label>Bollo previsto (€/anno)</label><input id="p2" type="number" value="0"></div><div><label>Dall'anno</label><input id="y2" type="number" min="1" max="10" value="6"></div></div>
+<label>Manutenzione + assicurazione (€/anno)</label><input id="m2" type="number" value="1100">
+<label>Valore residuo a 10 anni (€)</label><input id="r2" type="number" value="6000">
+</div>
+</div>
+<p class="note">Il bollo previsto sostituisce quello attuale a partire dall'anno indicato (usa lo stesso importo se non prevedi cambiamenti). Per l'elettrica, il prezzo dell'energia può essere una media tra ricarica domestica e pubblica.</p>
+</section>
+
+<section>
+<h2>Prezzi anno per anno</h2>
+<div class="tools">
+<div><label>Benzina oggi (€/l)</label><input id="g0" type="number" step="0.01" value="1.85"></div>
+<div><label>Diesel oggi (€/l)</label><input id="d0" type="number" step="0.01" value="1.75"></div>
+<div><label>Elettricità oggi (€/kWh)</label><input id="e0" type="number" step="0.01" value="0.30"></div>
+<div><label>Aumento annuo carburanti (%)</label><input id="gi" type="number" step="0.1" value="2"></div>
+<div><label>Aumento annuo elettricità (%)</label><input id="ei" type="number" step="0.1" value="2"></div>
+<button id="fill" type="button">Compila la tabella</button>
+</div>
+<div class="tw"><table id="prices"><thead><tr><th>Anno</th><th>Carburante auto attuale (€/l)</th><th>Benzina ibrida (€/l)</th><th>Elettricità (€/kWh)</th></tr></thead><tbody></tbody></table></div>
+<p class="note">«Compila la tabella» imposta i prezzi in base ai valori di oggi e agli aumenti annui; poi puoi correggere ogni singola cella.</p>
+</section>
+
+<section>
+<h2>Risultati su 10 anni</h2>
+<div class="res" id="res"></div>
+<div class="hl" id="net"></div>
+</section>
+
+<section>
+<h2>Costo cumulato</h2>
+<div id="chart"></div>
+</section>
+
+<section>
+<h2>Dettaglio annuo (carburante + bollo + manutenzione)</h2>
+<div class="tw"><table id="detail"></table></div>
+</section>
+<p class="note">Strumento indicativo, non è consulenza finanziaria. Verifica incentivi, bollo e prezzi aggiornati prima di decidere.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id),N=id=>parseFloat($(id).value)||0;
+const eur=v=>(v<0?"−":"")+Math.abs(Math.round(v)).toLocaleString("it-IT")+" €";
+const K=["var(--a)","var(--b)","var(--c)"],NAME=["Auto attuale","Ibrida","Elettrica"];
+const tb=$("prices").tBodies[0];
+for(let i=1;i<=10;i++){const r=tb.insertRow();r.innerHTML=`<td>${i}</td>`+["f","h","e"].map(k=>`<td><input id="${k}${i}" type="number" step="0.01"></td>`).join("")}
+function fill(){
+ const f0=$("fuel0").value=="d"?N("d0"):N("g0");
+ for(let i=1;i<=10;i++){
+  $("f"+i).value=(f0*Math.pow(1+N("gi")/100,i-1)).toFixed(2);
+  $("h"+i).value=(N("g0")*Math.pow(1+N("gi")/100,i-1)).toFixed(2);
+  $("e"+i).value=(N("e0")*Math.pow(1+N("ei")/100,i-1)).toFixed(3);
+ }calc()}
+function calc(){
+ const km=N("km"),pk=["f","h","e"],cost=[[],[],[]];
+ for(let o=0;o<3;o++)for(let i=1;i<=10;i++){
+  const bollo=i>=N("y"+o)?N("p"+o):N("b"+o);
+  cost[o].push(km*N("c"+o)/100*N(pk[o]+i)+bollo+N("m"+o));
+ }
+ const run=cost.map(a=>a.reduce((x,y)=>x+y,0));
+ const net=[0,N("a1")+N("n1")-N("i1")-N("s0"),N("a2")+N("n2")-N("i2")-N("s0")];
+ const resid=[N("r0"),N("r1"),N("r2")];
+ const tot=[0,1,2].map(o=>net[o]+run[o]-resid[o]);
+ const cum=[0,1,2].map(o=>{let s=net[o],a=[s];cost[o].forEach(c=>{s+=c;a.push(s)});a[10]-=resid[o];return a});
+ $("res").innerHTML=[0,1,2].map(o=>`<div style="--k:${K[o]}"><div class="sm">${NAME[o]}</div><div class="big">${eur(tot[o])}</div><div class="sm">${o?`Passaggio netto ${eur(net[o])} · `:""}esercizio ${eur(run[o])}<br>risparmio/spesa media ${eur(tot[o]/10)} l'anno</div></div>`).join("");
+ const L=[1,2].map(o=>{const d=tot[0]-tot[o];let be=null;for(let i=1;i<=10;i++){if(cum[o][i]-(i==10?0:0)<=cum[0][i]-(i==10?resid[0]-resid[0]:0)&&!be){be=i}}
+  return `<b style="color:${K[o]}">${NAME[o]}</b>Costo netto di passaggio: ${eur(net[o])} (acquisto + installazione − incentivi − vendita attuale).<br>Su 10 anni, tenendo conto del valore residuo: ${d>=0?"risparmi "+eur(d):"spendi "+eur(-d)+" in più"} rispetto a tenere l'auto attuale.<br>Risparmio annuo sull'esercizio: ${eur((run[0]-run[o])/10)}. ${be?`Il pareggio arriva al ${be}° anno.`:"Nei 10 anni il pareggio non viene raggiunto."}`}).join("<br><br>");
+ $("net").innerHTML=L;
+ // tabella dettaglio
+ let h="<thead><tr><th>Anno</th>"+NAME.map(n=>`<th>${n}</th>`).join("")+"</tr></thead><tbody>";
+ for(let i=0;i<10;i++)h+=`<tr><td>${i+1}</td>${cost.map(c=>`<td>${eur(c[i])}</td>`).join("")}</tr>`;
+ h+=`</tbody><tfoot><tr><td>Esercizio 10 anni</td>${run.map(v=>`<td>${eur(v)}</td>`).join("")}</tr><tr><td>Passaggio netto</td>${net.map(v=>`<td>${eur(v)}</td>`).join("")}</tr><tr><td>Valore residuo</td>${resid.map(v=>`<td>−${eur(v).replace("−","")}</td>`).join("")}</tr><tr><td>Totale 10 anni</td>${tot.map(v=>`<td>${eur(v)}</td>`).join("")}</tr></tfoot>`;
+ $("detail").innerHTML=h;
+ // grafico
+ const W=640,H=300,P=50,mx=Math.max(...cum.flat()),mn=Math.min(0,...cum.flat()),X=i=>P+i*(W-P-10)/10,Y=v=>H-30-(v-mn)/(mx-mn||1)*(H-50);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Costo cumulato per anno">`;
+ for(let t=0;t<=4;t++){const v=mn+(mx-mn)*t/4;s+=`<line x1="${P}" x2="${W-10}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${P-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${Math.round(v/1000)}k</text>`}
+ for(let i=0;i<=10;i++)s+=`<text x="${X(i)}" y="${H-12}" text-anchor="middle" font-size="11" fill="var(--mut)">${i}</text>`;
+ cum.forEach((a,o)=>{s+=`<polyline fill="none" stroke="${K[o]}" stroke-width="3" points="${a.map((v,i)=>X(i)+","+Y(v)).join(" ")}"/>`+a.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="4.5" fill="${K[o]}" stroke="var(--card)" stroke-width="1.5"><title>${NAME[o]}, anno ${i}: ${eur(v)}</title></circle>`).join("")});
+ s+=NAME.map((n,o)=>`<text x="${P+10+o*120}" y="14" font-size="12" fill="${K[o]}" font-weight="700">● ${n}</text>`).join("")+"</svg>";
+ $("chart").innerHTML=s+`<p class="note">Anni (asse orizzontale) e costo cumulato in migliaia di euro. All'anno 10 il valore residuo è già sottratto.</p>`;
+}
+document.addEventListener("input",calc);
+$("fill").onclick=fill;$("fuel0").onchange=fill;
+fill();
+</script>
+</body>
+</html>
